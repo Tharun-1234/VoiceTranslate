@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "Voiceconvert",
+    "slug": "Voiceconvert",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Voiceconvert to access your microphone to record audio.",
+          "audioAmbient": false
+        }
+      ],
+      [
+        "react-native-vosk",
+        {
+          "models": [
+            "assets/model-multilingual"
+          ],
+          "iOSMicrophonePermission": "Allow Voiceconvert to access your microphone to record audio for translation."
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "This app needs microphone access to record audio for translation.",
+        "NSLocalNetworkUsageDescription": "This app needs local network access to connect to your backend server.",
+        "NSBonjourServices": [
+          "_http._tcp"
+        ]
+      }
+    },
+    "android": {
+      "usesCleartextTraffic": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "package": "com.x9391279708.Voiceconvert"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiBaseUrl": "http://10.142.25.41:3000"
+    }
+  }
+}
